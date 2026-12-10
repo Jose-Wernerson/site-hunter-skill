@@ -16,6 +16,8 @@ Core Web Vitals and Lighthouse (optional, with a free `PAGESPEED_API_KEY`).
 
 ## Install
 
+Requires Python 3.10 or newer.
+
 ```bash
 # clone into your agent's skills folder
 git clone <this repo> site-hunter
