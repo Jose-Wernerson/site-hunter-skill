@@ -40,7 +40,7 @@ DOMAIN_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)
 
 
 def clean_domain(raw: str) -> str:
-    """'  https://www.Example.com/path?x=1 ]' -> 'example.com'"""
+    """'  Example.com/path?x=1 ]' -> 'example.com'"""
     d = raw.strip().strip("[]()<>{}\"'`,;").strip().lower()
     d = re.sub(r"^[a-z]+://", "", d)
     d = re.split(r"[/?#\s]", d, maxsplit=1)[0]
