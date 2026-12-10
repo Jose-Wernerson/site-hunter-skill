@@ -40,7 +40,7 @@ DOMAIN_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)
 
 
 def clean_domain(raw: str) -> str:
-    """'  https://www.Girah.com.br/agenda?x=1 ]' -> 'girah.com.br'"""
+    """'  https://www.Example.com/path?x=1 ]' -> 'example.com'"""
     d = raw.strip().strip("[]()<>{}\"'`,;").strip().lower()
     d = re.sub(r"^[a-z]+://", "", d)
     d = re.split(r"[/?#\s]", d, maxsplit=1)[0]
@@ -258,7 +258,7 @@ def _extract_social(html: str) -> list:
     for platform, pattern in SOCIAL_RE.items():
         count = 0
         for m in pattern.findall(html):
-            url = f"https://{m}" if not m.startswith("http") else m
+            url = "https://" + m if not m.startswith("http") else m
             key = url.lower().rstrip("/")
             if key in seen:
                 continue
