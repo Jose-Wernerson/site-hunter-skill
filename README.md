@@ -65,4 +65,4 @@ OSM, so coverage varies by city). Alternatives: `--source duckduckgo`, or
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Commercial license, all rights reserved. See [LICENSE](LICENSE).
